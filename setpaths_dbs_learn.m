@@ -42,9 +42,9 @@ paths.stim = [paths.code_dbs_learn, filesep, 'stimuli'];
 
 % external toolboxes
 paths.spm = [paths.code, filesep, 'spm12']; %%%% 
-paths.fieldtrip_toolbox = [paths.code, filesep, 'fieldtrip']; % only used in analysis, not running experiment
 paths.bml = [paths.code, filesep, 'bml']; % RM Richardson lab toolbox
 paths.ieeg_ft_funcs_am = fullfile(paths.code, 'ieeg_ft_funcs_am'); 
+paths.fieldtrip_toolbox = fullfile(paths.ieeg_ft_funcs_am, 'preprocessing', 'fieldtrip-master-rd'); % only used in analysis, not running experiment
 
 % paths to specific reference files
 paths.subject_list_master = [paths.data_remote, filesep, 'subject_list_master.xlsx'];
@@ -56,14 +56,13 @@ paths.cohort_dbs_states = [paths.data_remote, filesep, 'cohort_dbs_states.tsv'];
      [paths.code_dbs_learn, filesep, 'behavior_annotation'];...
     [paths.code_dbs_learn, filesep, 'mPraat-master'];... % mPraat toolbox for interacting with Praat files
     paths.ieeg_ft_funcs_am;...
-    fullfile(paths.ieeg_ft_funcs_am, 'preprocessing');... 
-    fullfile(paths.ieeg_ft_funcs_am, 'util');... 
     [paths.stim];...
     paths.spm;... %%%% use version of spm in fieldtrip
     paths.fieldtrip_toolbox;...
 };
 
  addpath(paths_to_add{:});
+ if exist('ieeg_am_defaults.m','file'); ieeg_am_defaults(); end
 
 addpath(genpath([paths.code_dbs_learn, filesep, 'NIMH_daqtoolbox_(Apr-7-2016)'])) % needed for sending beacon
 
