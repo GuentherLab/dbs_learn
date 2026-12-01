@@ -20,7 +20,7 @@ switch compname
     case {'677-GUE-WL-0010', 'AMSMEIER'} % AM thinkpad, strix
         paths.code = 'C:\docs\code'; 
         paths.data_remote = 'C:\Dropbox\R01-SML_data_shared'; % remote data - upload here after a session and analyze from here
-    case  'DESKTOP-O0AUJ4Q'
+    case  'DESKTOP-O0AUJ4Q' % TH lab server
         paths.code = 'C:\docs\code'; 
         paths.data_remote = 'C:\Users\speech\Partners HealthCare Dropbox\Andrew Meier\R01-SML_data_shared'; % TH lab server
     case 'ORDI'

@@ -17,7 +17,7 @@ load(wavpow_filename,'D_wavpow')
     
 %% speech_events-synced responses
 cfg = []; 
-cfg.event_types = {'sld_repetition','sld_prolongation','typical_disfluency','disfluency_resolution','error','slowing','distortion','word','syl','speech_epoch'}; % event types to get synced responses for
+cfg.event_types = {'sld_repetition','typical_disfluency','block','prolongation','error','fluent','disfluency_resolution'};% event types to get synced responses for
 cfg.sync_window_sec = [2 2]; 
 cfg.resptab_out_varname = 'speech'; % name of event-synced responses variable to add to resp table
 cfg.do_baselining = 1; %%% do baselining for these events using baselines from the preceding trial baseline, with the same baselining methods/parameters
