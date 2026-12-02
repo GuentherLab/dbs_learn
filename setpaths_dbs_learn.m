@@ -66,7 +66,7 @@ paths.cohort_dbs_states = [paths.data_remote, filesep, 'cohort_dbs_states.tsv'];
 
 addpath(genpath([paths.code_dbs_learn, filesep, 'NIMH_daqtoolbox_(Apr-7-2016)'])) % needed for sending beacon
 
-ft_defaults()   %%% needed to running ZY syncing code
+% ft_defaults()   %%% needed to running ZY syncing code
 set(0,'defaultTextInterpreter','none') 
 
 %% if more details are provided, output relevant paths
