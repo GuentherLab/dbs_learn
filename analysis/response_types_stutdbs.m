@@ -1,0 +1,45 @@
+% compute eletrode responses during specific events
+%
+% required parameters for 'op' struct: sub
+%
+
+
+function [resp, op_out] = response_types_stutdbs(wavpow_filename,op);
+
+field_default('op','resp_signal','hg'); 
+field_default('op','baseline_method','subtract_then_divide'); % options: 'divide_then_subtract','subtract'
+field_default('op','max_timecourse_base_ratio',50); % in each trial, if ratio of timecourse avg to baseline is higher than this, exclude the trial
+
+paths = setpaths_dbs_learn(op); % get subject-specific filepaths
+
+%% load data 
+load(wavpow_filename,'D_wavpow')
+    
+%% speech_events-synced responses
+cfg = []; 
+cfg.event_types = {'sld_repetition','typical_disfluency','block','prolongation','error','fluent','disfluency_resolution'};% event types to get synced responses for
+cfg.sync_window_sec = [2 2]; 
+cfg.resptab_out_varname = 'speech'; % name of event-synced responses variable to add to resp table
+cfg.do_baselining = 1; %%% do baselining for these events using baselines from the preceding trial baseline, with the same baselining methods/parameters
+    cfg.epochs = op.epochs;
+    cfg.trials = trials; 
+    cfg.baseline_method = op.baseline_method;
+    cfg.max_timecourse_base_ratio = op.max_timecourse_base_ratio;
+speech_events = readtable(paths.speech_events); %%%
+[resp, op.speech] = event_synced_responses(resp, D_wavpow, speech_events, cfg) ; 
+
+%% cleanup
+resp.sub = cellstr(repmat(op.sub, nchans, 1));
+resp = movevars(resp,{'base','timecourse','stim','prep','speech'},'After','HCPMMP1_weight_2');
+resp = movevars(resp,{'sub','chan','HCPMMP1_label_1'},'Before',1);
+
+% right DBS was not recorded during the SEQ task in these subjects but remained in the channels  table - remove these chans if they're present
+resp = resp(~contains(resp.chan,'dbs_R'),:);
+
+paths.fieldtrip_ref = [paths.fieldtrip_data, filesep, 'sub-',op.sub, '_ses-',op.ses, '_task-',op.task, '_ft-raw-filt_ar-',op.art_crit, '_ref.mat']; 
+op.paths = paths; 
+op_out = op; 
+
+end
+
+
