@@ -57,7 +57,7 @@ paths.cohort_dbs_states = [paths.data_remote, filesep, 'cohort_dbs_states.tsv'];
     [paths.code_dbs_learn, filesep, 'mPraat-master'];... % mPraat toolbox for interacting with Praat files
     paths.ieeg_ft_funcs_am;...
     [paths.stim];...
-    paths.spm;... %%%% use version of spm in fieldtrip
+%     paths.spm;... %%%% use version of spm in fieldtrip
     paths.fieldtrip_toolbox;...
 };
 
@@ -80,11 +80,12 @@ if exist('op','var')
             paths.src_ses = [paths.src_sub, filesep,'ses-',op.ses];             
             paths.src_audvid = [paths.src_ses, filesep, 'audio-video'];
             paths.src_gopro = [paths.src_ses, filesep, 'gopro'];
-            paths.src_runs_table = [paths.src_ses, filesep, 'sub-',op.sub,'_ses-',op.ses, '_runs.tsv']; 
+% % % %             paths.src_runs_table = [paths.src_ses, filesep, 'sub-',op.sub,'_ses-',op.ses, '_runs.tsv']; % moved to derivatives
             paths.src_dbs = fullfile(paths.src_ses, 'dbs-recordings'); 
             paths.src_ced = fullfile(paths.src_ses, 'ced'); 
             paths.beh = [paths.src_ses, filesep, 'beh'];
 
+            paths.runs = fullfile(paths.annot, ['sub-',op.sub, '_ses-',op.ses,  '_runs.xlsx']);
             paths.landmarks_file = [paths.annot filesep, 'sub-',op.sub, '_ses-',op.ses,  '_sync-landmarks.xlsx']; 
             paths.trial_audio = [paths.der_sub, filesep, 'trial-audio']; 
             paths.event_audvid = fullfile(paths.der_sub, 'event-audio-video'); 
