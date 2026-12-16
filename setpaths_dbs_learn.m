@@ -16,13 +16,13 @@ compname = getenv('COMPUTERNAME');
 switch compname 
     case '677-GUE-WL-0012' %%% thinkpad to stay in dbs-learn experiment room
         paths.code = 'C:\code';
-        paths.data_remote = 'C:\Dropbox\R01-SML_data_shared'; % remote data - upload here after a session and analyze from here
+        paths.data_remote = 'C:\Partners HealthCare Dropbox\Andrew Meier\R01-SML_data_shared'; % remote data - upload here after a session and analyze from here
     case {'677-GUE-WL-0010', 'AMSMEIER'} % AM thinkpad, strix
         paths.code = 'C:\docs\code'; 
-        paths.data_remote = 'C:\Dropbox\R01-SML_data_shared'; % remote data - upload here after a session and analyze from here
+        paths.data_remote = 'C:\Partners HealthCare Dropbox\Andrew Meier\R01-SML_data_shared'; % remote data - upload here after a session and analyze from here
     case  'DESKTOP-O0AUJ4Q' % TH lab server
         paths.code = 'C:\docs\code'; 
-        paths.data_remote = 'C:\Users\speech\Partners HealthCare Dropbox\Andrew Meier\R01-SML_data_shared'; % TH lab server
+        paths.data_remote = 'C:\Partners HealthCare Dropbox\Andrew Meier\R01-SML_data_shared'; % TH lab server
     case 'ORDI'
         paths.code = 'C:\Users\lwolf\github_repos'; 
 end
