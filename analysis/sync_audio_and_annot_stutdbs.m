@@ -11,13 +11,14 @@ op.sub = 'sap022';
 op.ses = 'stut'; 
 op.grouping_columns = {'task','run'}; 
 op.exclude_criteria = {'filename','sub-sap022_ses-stut_recording-thinkpad-lapelmic.wav'}; 
-op.landmarks_required = 1; 
+op.landmarks_required = 0; 
+op.max_file_work_time_minutes = 15; % move on if auto solution not resolved after this time
 
 op.include_criteria = {}; % 
-op.include_criteria = {'step','Z001'}; 
+% op.include_criteria = {'step','C201'}; 
 % op.include_criteria = {'step',{'Z001','C001'}}; 
 
-op.show_qc_figs  = 1; 
+op.show_qc_figs  = 0; 
 
 paths = setpaths_dbs_learn(op); 
 sync_in = paths.landmarks_file; 

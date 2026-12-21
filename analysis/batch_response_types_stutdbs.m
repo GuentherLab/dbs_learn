@@ -3,8 +3,7 @@
 clear
 paths = setpaths_dbs_learn(); 
 
-% params
-subject_list_filename = [paths.task, filesep, 'daf-subs-master.xlsx']; 
+%% params
 
 freq_bands_to_analyze = {'theta','beta','hg'}; 
 % freq_bands_to_analyze = {'beta'}; 
@@ -12,6 +11,7 @@ freq_bands_to_analyze = {'theta','beta','hg'};
 
 op.max_timecourse_base_ratio = 10; 
 
+op.baseline_source = 'run_window';
 op.baseline_method = 'subtract_then_divide'; % options: 'divide_then_subtract','subtract'
 
 %% set up session list
@@ -24,6 +24,8 @@ subseslist ={...
 sub_ses_tab = table(subseslist(:,1),subseslist(:,2),'VariableNames',{'sub','ses'}); 
 nses = height(sub_ses_tab);
 nbands = length(freq_bands_to_analyze);
+sub_ses_tab.runs = cell(nses,1); 
+sub_ses_tab.paths = cell(nses,1); 
 for iband = 1:nbands % run full analysis, compile subjects, save results for all signals of interest
     op.resp_signal = freq_bands_to_analyze{iband}; 
 
@@ -36,25 +38,24 @@ for iband = 1:nbands % run full analysis, compile subjects, save results for all
 
         paths = setpaths_dbs_learn(op); % get subject-specific paths
 
-        % make list of all unprocessed fieldtrip files in the session dir
-        % ...... unlike BML fieldtrip, these files are already rereferenced, not raw
-        ft_suffix_to_find = '_ft-ref.mat';
-        ftref_files_this_ses = {dir(fullfile(paths.fieldtrip, ['*',ft_suffix_to_find])).name}'
-        nfiles_this_ses = length(ftref_files_this_ses);
-
-        for ifile = 1:nfiles_this_ses
-            thisreffile = ftref_files_this_ses{ifile};
-            ftref_fullpath = fullfile(paths.fieldtrip, thisreffile);
-            wavpow_filename = strrep(ftref_fullpath,'ref.mat', [op.resp_signal,'.mat']);
+        % make list of all processed fieldtrip files in the session dir
+% % % % % %         ft_suffix_to_find = ['_ft-',op.resp_signal,'.mat'];
+% % % % % %         ftref_files_this_ses = {dir(fullfile(paths.fieldtrip, ['*',ft_suffix_to_find])).name}'
+% % % % % %         nfiles_this_ses = length(ftref_files_this_ses);
+% % % % % % 
+% % % % % %         for ifile = 1:nfiles_this_ses
+% % % % % %             thisreffile = ftref_files_this_ses{ifile};
+% % % % % %             ftref_fullpath = fullfile(paths.fieldtrip, thisreffile);
+% % % % % %             wavpow_filename = strrep(ftref_fullpath,'ref.mat', [op.resp_signal,'.mat']);
         
-            [resp, op] = response_types_stutdbs(wavpow_filename,op);
-            subs.speech{isub} = op.speech; % add speech_events table for this subject to the subject table
-            subs.paths{isub} = op.paths; 
-            subs.paths{isub}.resp =  [paths.results, filesep, op.sub '_responses_' op.resp_signal, '.mat']; 
-            save(subs.paths{isub}.resp, 'trials','resp','op'); clear resp
+            [resp, op] = response_types_stutdbs(op);
+            sub_ses_tab.runs{ises} = op.runs; % add speech_events table for this subject to the subject table
+            sub_ses_tab.paths{ises} = op.paths; 
+% % % %             sub_ses_tab.paths{isub}.resp =  [paths.results, filesep, op.sub '_responses_' op.resp_signal, '.mat']; 
+% % % %             save(subs.paths{isub}.resp, 'trials','resp','op'); clear resp
 
 
-        end
+% % % % % %         end
 
 
     end
@@ -76,6 +77,6 @@ for iband = 1:nbands % run full analysis, compile subjects, save results for all
 
 end
 
-cd(paths.results)
+% % % % cd(paths.results)
 
 

@@ -90,7 +90,7 @@ if exist('op','var')
             paths.trial_audio = [paths.der_sub, filesep, 'trial-audio']; 
             paths.event_audvid = fullfile(paths.der_sub, 'event-audio-video'); 
             paths.sync_qc = fullfile(paths.der_sub, 'sync-qc');
-            paths.sync_ses = [paths.annot, filesep, 'sub-',op.sub, '_ses-',op.ses, '_sync.tsv']; 
+            paths.sync_ses = [paths.annot, filesep, 'sub-',op.sub, '_ses-',op.ses, '_sync.xlsx']; 
             paths.fieldtrip = fullfile(paths.der_sub, 'fieldtrip'); 
 
 

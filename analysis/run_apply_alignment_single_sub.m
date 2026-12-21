@@ -1,4 +1,4 @@
-%% 1) Local setup: keep code dependencies inside AnlysCode
+%% 1) Local setup: keep code dependencies inside AnlysCode................. CODE ADAPATE FROM ZY
 % This runner should only need code from this repository plus an external
 % FieldTrip installation already on the MATLAB path.
 %
